@@ -7,6 +7,36 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 _Noch keine offenen Änderungen._
 
+## [3.42.0] - 2026-12-01
+
+### Changed
+- **Designsystem, Schritt 3: neue Startansicht auf dem Handy** (unter
+  700 px, abgestimmt per klickbarem Mockup). Desktop bleibt unverändert.
+  - Terminliste mit Wochenstreifen ersetzt die lange Monatsliste. Die
+    Liste zeigt nur Tage mit Terminen oder Tagesnotiz, setzt KW-Marken und
+    fasst die Ferien in einer Zeile zusammen. Vergangenes erscheint blass.
+    Status, Notiz, Überschneidung, Aufwand 4 und 5 sowie eigene Termine
+    sind wie bisher an der Karte erkennbar.
+  - Der Wochenstreifen läuft beim Scrollen mit. Seitliches Wischen blättert
+    wochenweise, Ziehen nach unten (oder Tipp auf den Monatsnamen) klappt
+    den Monat auf. Tipp auf einen Tag springt in der Liste dorthin.
+  - Tipp auf eine Tageszeile öffnet die Tagesansicht, Tipp auf einen
+    Termin das Detail. Die Liste behält ihre Position, „Heute“ springt zum
+    aktuellen Tag. Damit entfällt das automatische Scrollen aus v3.38.0.
+  - Kopf in einer Zeile: Monatsname, Suche (blendet das Suchfeld ein),
+    Umschalter Liste/Zeitraster, „Heute“, Menü. Semesterwahl, Fortschritt
+    und Link zum Modulverzeichnis stehen auf dem Handy im Verwalten-Menü.
+    Der Umschalter Monat/Woche/Tag entfällt dort.
+  - Zeitraster auf dem Handy mit drei sichtbaren Tagen, seitlich wischbar,
+    Stundenachse bleibt stehen.
+  - „Als Nächstes“ bleibt als zweizeiliger Streifen in neutraler Farbe
+    (nächster Termin, nächste Prüfung oder Abgabe). Ein Tipp springt in der
+    Liste zum Termin und hebt ihn kurz hervor.
+
+### Fixed
+- Wochenraster zeigte im Titel von Prüfungen und Abgaben noch Emoji statt
+  Icons (in v3.41.0 übersehen).
+
 ## [3.41.0] - 2026-11-23
 
 ### Changed

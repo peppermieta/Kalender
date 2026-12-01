@@ -1126,6 +1126,138 @@
     .day-view-body { padding: 12px 12px 28px; }
   }
 
+
+  /* ── MOBILE STARTANSICHT (v3.42.0) ──
+     Auf dem Handy ersetzt eine Terminliste mit Wochenstreifen die bisherige
+     lange Monatsliste. Der Monat klappt per Ziehgeste am Streifen (oder
+     Tipp auf den Monatsnamen) auf. Der Umschalter Monat/Woche/Tag entfällt
+     dort zugunsten eines Icons (Liste <-> 3-Tage-Zeitraster). Desktop
+     bleibt unverändert. */
+  .mobile-only, .agenda, .mobile-semester-slot { display: none; }
+  .nu-short { display: none; }
+  .agenda-ev-title .day-event-status { margin-left: 4px; }
+  .status-entfaellt .agenda-ev-title { text-decoration: line-through; }
+  @media (max-width: 700px) {
+    .mobile-only { display: inline-flex; }
+    .mobile-semester-slot { display: block; margin-bottom: var(--space-3); }
+    .mobile-semester-slot h1 { font-size: 15px; margin: 0 0 var(--space-1); }
+    .mobile-semester-slot p { margin: 0 0 var(--space-2); font-size: 12px; color: var(--muted); }
+    header { padding: var(--space-2) var(--space-3); }
+    header .header-left { display: none; }
+    .nav-controls { width: 100%; flex-wrap: nowrap; gap: var(--space-1); }
+    #prevBtn, #nextBtn, #monthLabel { display: none; }
+    .mobile-month-btn {
+      order: 0; flex: 1; min-width: 0; align-items: center; gap: var(--space-1);
+      background: none; border: 0; padding: 0; cursor: pointer; color: var(--text);
+      font: 700 17px/1 'Inter', system-ui, sans-serif; text-align: left; height: var(--touch-h);
+    }
+    .mobile-month-btn .icon { color: var(--muted); transition: transform .2s; }
+    .mobile-month-btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
+    #mobileSearchBtn { order: 1; }
+    #mobileViewToggle { order: 2; }
+    #todayBtn { order: 3; margin-left: var(--space-1); }
+    #manageMenuBtn { order: 4; }
+    #mobileViewToggle.active { background: var(--accent-soft-bg); color: var(--accent); }
+
+    .view-switcher { display: none; }
+    .toolbar { display: none; }
+    body.search-open .toolbar { display: flex; }
+    .toolbar-kw { display: none; }
+
+    /* Als-Nächstes-Streifen: neutral statt modulfarbig, je Zeile einzeilig */
+    .next-up {
+      background: var(--surface) !important; color: var(--text) !important;
+      border-bottom: 0 !important; padding: 0 var(--space-3) var(--space-2); gap: var(--space-1);
+    }
+    .next-up-row {
+      flex-wrap: nowrap; min-width: 0; background: var(--bg); border-radius: var(--radius-md);
+      padding: var(--space-2) var(--space-3); gap: var(--space-2); font-size: 12px;
+    }
+    .next-up-type-row { opacity: 1; }
+    .next-up-label { display: inline; font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .next-up-when { white-space: nowrap; }
+    .next-up-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nu-long { display: none; }
+    .nu-short { display: inline; }
+
+    .calendar-wrap { display: none !important; }
+    body.mobile-agenda { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; overscroll-behavior: none; }
+    body.mobile-agenda .agenda { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+    .agenda-top { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); touch-action: none; flex: none; }
+    .agenda-strip { display: grid; grid-template-columns: repeat(7, 1fr); padding: var(--space-1) var(--space-2) 0; }
+    .agenda.month-open .agenda-strip { display: none; }
+    .agenda-day-btn, .agenda-mday {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      background: none; border: 0; padding: 2px 0; cursor: pointer; color: var(--muted);
+      font: 500 11px 'Inter', system-ui, sans-serif;
+    }
+    .agenda-day-btn .n, .agenda-mday .n {
+      width: 32px; height: 32px; border-radius: var(--radius-full); display: grid; place-items: center;
+      font-size: 13px; font-weight: 400; color: var(--text);
+    }
+    .agenda-day-btn.sel .n, .agenda-mday.sel .n { background: var(--accent-soft-bg); color: var(--accent); font-weight: 700; }
+    .agenda-day-btn.today .n, .agenda-mday.today .n { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+    .agenda-day-btn.ferien .n, .agenda-mday.out .n { color: var(--muted); opacity: .6; }
+    .agenda-dots { display: flex; gap: 2px; height: 6px; }
+    .agenda-dots i { width: 6px; height: 6px; border-radius: var(--radius-full); }
+    .agenda-month { max-height: 0; overflow: hidden; transition: max-height .25s ease; }
+    .agenda.month-open .agenda-month { max-height: 380px; }
+    .agenda-month-head { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-2); font-size: 13px; font-weight: 500; }
+    .agenda-month-grid { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 var(--space-2); }
+    .agenda-month-grid .wd { text-align: center; font-size: 11px; color: var(--muted); padding-bottom: var(--space-1); font-weight: 500; }
+    .agenda-mday { padding: 2px 0 4px; }
+    .agenda-mday.ferien { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--bg) 5px 7px); }
+    .agenda-grab { display: grid; place-items: center; width: 100%; height: 16px; background: none; border: 0; padding: 0; cursor: grab; }
+    .agenda-grab span { width: 40px; height: 4px; border-radius: var(--radius-full); background: var(--border); }
+
+    .agenda-list { flex: 1; min-height: 0; overflow-y: auto; position: relative; overscroll-behavior: contain; padding-bottom: var(--space-8); }
+    .agenda-kw { font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); padding: var(--space-3) var(--space-4) 0; }
+    .agenda-day-head {
+      position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);
+      width: 100%; background: var(--bg); border: 0; padding: var(--space-2) var(--space-4) var(--space-1);
+      font: 500 12px 'Inter', system-ui, sans-serif; color: var(--muted); cursor: pointer; text-align: left;
+    }
+    .agenda-day.is-today .agenda-day-head { color: var(--accent); font-weight: 700; }
+    .agenda-day-head .agenda-day-meta { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 400; }
+    .agenda-ev {
+      position: relative; display: flex; gap: var(--space-3); margin: 0 var(--space-3) var(--space-2);
+      padding: var(--space-2) var(--space-3); border: 1px solid; border-radius: var(--radius-md); cursor: pointer;
+      transition: box-shadow .3s;
+    }
+    .agenda-ev.past { opacity: .45; }
+    .agenda-ev.flash { box-shadow: 0 0 0 2px var(--accent); }
+    .agenda-ev.event-type-eigen { border-style: dashed; }
+    .agenda-ev-time { font: 12px/1.35 'JetBrains Mono', monospace; min-width: 42px; flex: none; }
+    .agenda-ev-time small { display: block; font-size: 11px; opacity: .75; }
+    .agenda-ev-main { min-width: 0; }
+    .agenda-ev-title { display: block; font-size: 13px; font-weight: 500; line-height: 1.35; }
+    .agenda-ev-meta { display: block; font-size: 12px; opacity: .85; margin-top: 2px; }
+    .agenda-ev-status { display: block; font-size: 12px; margin-top: 2px; }
+    .agenda-ev .day-event-effort-badge { top: -6px; right: -6px; }
+    .agenda-daynote { margin: 0 var(--space-3) var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; gap: var(--space-2); align-items: flex-start; cursor: pointer; }
+    .agenda-daynote span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--text); }
+    .agenda-ferien {
+      margin: var(--space-3); padding: var(--space-3); border-radius: var(--radius-lg); border: 1px dashed var(--border);
+      font-size: 12px; color: var(--muted); text-align: center;
+      background: repeating-linear-gradient(135deg, transparent 0 6px, var(--surface) 6px 8px);
+    }
+    .agenda-empty { padding: var(--space-8) var(--space-4); text-align: center; color: var(--muted); font-size: 13px; }
+
+    /* 3-Tage-Zeitraster: Wochenraster mit drei sichtbaren Tagen, seitlich wischbar */
+    .week-grid-scroll { padding: 0 0 var(--space-4); scroll-snap-type: x mandatory; scroll-padding-left: 34px; overscroll-behavior-x: contain; }
+    .week-grid-inner { min-width: 0; width: max-content; }
+    .week-header-row, .week-allday-row, .week-hours-body { grid-template-columns: 40px repeat(7, calc((100vw - 46px) / 3)); }
+    .week-grid-scroll { scroll-padding-left: 40px; }
+    body.mobile-grid .next-up { display: none !important; }
+    .week-title-row { flex-wrap: wrap; gap: var(--space-1) var(--space-2); padding: var(--space-2) var(--space-3); }
+    .week-title { flex: 1 1 calc(100% - 110px); min-width: 0; font-size: 13px; }
+    .week-sw-hint { display: none !important; }
+    .week-header-row > div:first-child, .week-allday-row > div:first-child, .week-hour-axis { position: sticky; left: 0; z-index: 3; background: var(--bg); }
+    .week-day-header { scroll-snap-align: start; }
+  }
+  @media print { .agenda { display: none !important; } }
+
   /* ── DRUCK ──────────────────────────────────────────────────────────────────
      Nur eine saubere Monatsübersicht auf Papier: sämtliche Bedienelemente,
      Overlays und rein digitalen Hinweise (Countdown, Suche, Abo, Notizen)
@@ -1245,6 +1377,9 @@
     </div>
   </div>
   <div class="nav-controls">
+    <button class="mobile-month-btn mobile-only" id="mobileMonthBtn" type="button" aria-expanded="false" aria-controls="agendaMonth" title="Monat ein- oder ausklappen"><span id="mobileMonthLabel"></span><svg class="icon icon-sm mobile-month-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6" /></svg></button>
+    <button class="btn btn-ghost btn-icon mobile-only" id="mobileSearchBtn" type="button" aria-label="Suche" title="Suche" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M21 21l-6 -6" /></svg></button>
+    <button class="btn btn-ghost btn-icon mobile-only" id="mobileViewToggle" type="button" aria-label="Zeitraster anzeigen" title="Zeitraster anzeigen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M12 4l0 16" /></svg></button>
     <button class="nav-btn manage-btn btn btn-ghost btn-icon" id="manageMenuBtn" type="button" aria-label="Verwalten" title="Verwalten"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg></button>
     <button class="nav-btn btn btn-secondary btn-icon" id="prevBtn" type="button" aria-label="Zurück" title="Zurück"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6" /></svg></button>
     <span class="month-label" id="monthLabel"></span>
@@ -1298,6 +1433,23 @@
   <div class="month-dots" id="monthDots"></div>
 </div>
 
+<!-- MOBILE STARTANSICHT (v3.42.0): Wochenstreifen + Terminliste, Monat per Ziehgeste -->
+<div class="agenda" id="agenda">
+  <div class="agenda-top" id="agendaTop">
+    <div class="agenda-strip" id="agendaStrip"></div>
+    <div class="agenda-month" id="agendaMonth">
+      <div class="agenda-month-head">
+        <button type="button" class="btn btn-ghost btn-icon" id="agendaMonthPrev" aria-label="Vorheriger Monat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6" /></svg></button>
+        <span id="agendaMonthTitle"></span>
+        <button type="button" class="btn btn-ghost btn-icon" id="agendaMonthNext" aria-label="Nächster Monat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6" /></svg></button>
+      </div>
+      <div class="agenda-month-grid" id="agendaMonthGrid"></div>
+    </div>
+    <button type="button" class="agenda-grab" id="agendaGrab" aria-label="Monat ein- oder ausklappen"><span></span></button>
+  </div>
+  <div class="agenda-list" id="agendaList"></div>
+</div>
+
 <!-- WOCHENANSICHT (Zeit-Raster, dritter Modus) -->
 <div class="week-wrap" id="weekWrap" style="display:none;">
   <div class="week-title-row">
@@ -1327,6 +1479,7 @@
       <button class="modal-close btn btn-ghost btn-icon" id="manageMenuClose" type="button" aria-label="Schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></svg></button>
     </div>
     <div class="modal-body">
+      <div class="mobile-semester-slot" id="mobileSemesterSlot"></div>
       <div class="modal-divider" style="margin-top:0;"></div>
 
       <span class="note-label">Abonnieren</span>
@@ -4092,7 +4245,7 @@ const ROOMS = {
 // Live-Status-Berechnung sind entsprechend null-sicher.
 // Emoji nur noch fürs geteilte Wochenbild (Canvas), in der Oberfläche Icons
 const TYPE_ICON = {pruefung: '📝', abgabe: '📤'};
-const ICON_PATHS = {"dots-vertical": "<path d=\"M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "chevron-left": "<path d=\"M15 6l-6 6l6 6\" />", "chevron-right": "<path d=\"M9 6l6 6l-6 6\" />", "bell": "<path d=\"M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6\" /> <path d=\"M9 17v1a3 3 0 0 0 6 0v-1\" />", "x": "<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />", "search": "<path d=\"M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />", "filter": "<path d=\"M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z\" />", "link": "<path d=\"M9 15l6 -6\" /> <path d=\"M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464\" /> <path d=\"M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463\" />", "share": "<path d=\"M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M18 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.7 10.7l6.6 -3.4\" /> <path d=\"M8.7 13.3l6.6 3.4\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "calendar-plus": "<path d=\"M12.5 21h-6.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v5\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />", "qrcode": "<path d=\"M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M7 17l0 .01\" /> <path d=\"M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M7 7l0 .01\" /> <path d=\"M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M17 7l0 .01\" /> <path d=\"M14 14l3 0\" /> <path d=\"M20 14l0 .01\" /> <path d=\"M14 14l0 3\" /> <path d=\"M14 20l3 0\" /> <path d=\"M17 17l3 0\" /> <path d=\"M20 17l0 3\" />", "printer": "<path d=\"M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2\" /> <path d=\"M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4\" /> <path d=\"M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z\" />", "chart-bar": "<path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M4 20h14\" />", "gauge": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M13.41 10.59l2.59 -2.59\" /> <path d=\"M7 12a5 5 0 0 1 5 -5\" />", "moon": "<path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z\" />", "check": "<path d=\"M5 12l5 5l10 -10\" />", "trash": "<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />", "upload": "<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />", "alert-triangle": "<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z\" /> <path d=\"M12 16h.01\" />", "notes": "<path d=\"M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z\" /> <path d=\"M9 7l6 0\" /> <path d=\"M9 11l6 0\" /> <path d=\"M9 15l4 0\" />", "arrow-up-right": "<path d=\"M17 7l-10 10\" /> <path d=\"M8 7l9 0l0 9\" />"};
+const ICON_PATHS = {"dots-vertical": "<path d=\"M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "chevron-left": "<path d=\"M15 6l-6 6l6 6\" />", "chevron-right": "<path d=\"M9 6l6 6l-6 6\" />", "bell": "<path d=\"M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6\" /> <path d=\"M9 17v1a3 3 0 0 0 6 0v-1\" />", "x": "<path d=\"M18 6l-12 12\" /> <path d=\"M6 6l12 12\" />", "search": "<path d=\"M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /> <path d=\"M21 21l-6 -6\" />", "filter": "<path d=\"M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z\" />", "link": "<path d=\"M9 15l6 -6\" /> <path d=\"M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464\" /> <path d=\"M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463\" />", "share": "<path d=\"M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M18 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.7 10.7l6.6 -3.4\" /> <path d=\"M8.7 13.3l6.6 3.4\" />", "settings": "<path d=\"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z\" /> <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />", "calendar-plus": "<path d=\"M12.5 21h-6.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v5\" /> <path d=\"M16 3v4\" /> <path d=\"M8 3v4\" /> <path d=\"M4 11h16\" /> <path d=\"M16 19h6\" /> <path d=\"M19 16v6\" />", "qrcode": "<path d=\"M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M7 17l0 .01\" /> <path d=\"M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M7 7l0 .01\" /> <path d=\"M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M17 7l0 .01\" /> <path d=\"M14 14l3 0\" /> <path d=\"M20 14l0 .01\" /> <path d=\"M14 14l0 3\" /> <path d=\"M14 20l3 0\" /> <path d=\"M17 17l3 0\" /> <path d=\"M20 17l0 3\" />", "printer": "<path d=\"M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2\" /> <path d=\"M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4\" /> <path d=\"M7 13m0 2a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z\" />", "chart-bar": "<path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M4 20h14\" />", "gauge": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M13.41 10.59l2.59 -2.59\" /> <path d=\"M7 12a5 5 0 0 1 5 -5\" />", "moon": "<path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z\" />", "check": "<path d=\"M5 12l5 5l10 -10\" />", "trash": "<path d=\"M4 7l16 0\" /> <path d=\"M10 11l0 6\" /> <path d=\"M14 11l0 6\" /> <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" /> <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />", "upload": "<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\" /> <path d=\"M7 9l5 -5l5 5\" /> <path d=\"M12 4l0 12\" />", "alert-triangle": "<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z\" /> <path d=\"M12 16h.01\" />", "notes": "<path d=\"M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z\" /> <path d=\"M9 7l6 0\" /> <path d=\"M9 11l6 0\" /> <path d=\"M9 15l4 0\" />", "arrow-up-right": "<path d=\"M17 7l-10 10\" /> <path d=\"M8 7l9 0l0 9\" />", "chevron-down": "<path d=\"M6 9l6 6l6 -6\" />", "layout-columns": "<path d=\"M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /> <path d=\"M12 4l0 16\" />", "list": "<path d=\"M9 6l11 0\" /> <path d=\"M9 12l11 0\" /> <path d=\"M9 18l11 0\" /> <path d=\"M5 6l0 .01\" /> <path d=\"M5 12l0 .01\" /> <path d=\"M5 18l0 .01\" />"};
 // Inline-SVG aus dem Icon-Satz des Designsystems (Tabler Icons 3.19.0, MIT).
 function iconSvg(name, cls = ''){
   return `<svg class="icon${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[name] || ''}</svg>`;
@@ -4470,6 +4623,7 @@ function findConflicts(ev){
 }
 
 function renderMonth(idx){
+  if (window.__agendaReady) renderAgenda();
   const {year, month} = MONTHS[idx];
   document.getElementById('monthLabel').textContent =
     `${MONTH_NAMES[month]} ${year}`;
@@ -4628,6 +4782,10 @@ function goTo(idx){
 // Header wird beim Zielpunkt abgezogen, damit der Tag nicht darunter
 // verschwindet.
 function scrollMonthToToday({smooth=false} = {}){
+  // Seit v3.42.0 ersetzt auf dem Handy die Terminliste die Monatsliste
+  // (eigene Sprunglogik agendaJump()), das Monatsraster ist dort
+  // ausgeblendet. Die Funktion bleibt als Andockpunkt, tut aber nichts mehr.
+  return;
   if (!window.matchMedia('(max-width: 700px)').matches) return;
   // currentView/dayView werden erst weiter unten deklariert (TDZ, falls
   // schon während der Initialisierung aufgerufen)
@@ -4662,7 +4820,10 @@ function goToToday(){
 // deklariert, ist bei Klick/Tastendruck zur Laufzeit aber immer initialisiert).
 document.getElementById('prevBtn').onclick=()=>{ if(currentView==='week') goToWeek(-1); else goTo(currentMonthIdx-1); };
 document.getElementById('nextBtn').onclick=()=>{ if(currentView==='week') goToWeek(1); else goTo(currentMonthIdx+1); };
-document.getElementById('todayBtn').onclick=()=>{ if(currentView==='week') showWeek(mondayOf(new Date())); else goToToday(); };
+document.getElementById('todayBtn').onclick=()=>{
+  if(currentView==='week'){ weekFocusIso = todayIso(); showWeek(mondayOf(new Date())); }
+  else { goToToday(); if (agendaActive()) { setAgendaOpen(false); agendaJump(todayIso()); } }
+};
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     if(overlay.classList.contains('open')){ closeModal(); return; }
@@ -5510,6 +5671,7 @@ function showMonth({pushHistory=true} = {}){
   weekWrap.style.display = 'none';
   updateViewSwitcherActive('month');
   if (pushHistory) clearViewHash();
+  updateMobileLayoutState();
 }
 
 // Dynamischer Stundenbereich (Extra, von Anfang an dabei): zeigt genau den
@@ -5627,7 +5789,7 @@ function renderWeek(monday){
       const roomLabel = (ev.type !== 'abgabe' && ev.type !== 'eigen' && ev.raum) ? shortRoom(ev.raum) : '';
       const metaBits = [ev.start, roomLabel].filter(Boolean).join(' · ');
       const idx = eventsByIso[i].indexOf(ev);
-      return `<div class="week-event${typeCls}${statusCls(ev)}" data-iso="${iso}" data-ev-idx="${idx}" style="top:${top}px;height:${height}px;left:calc(${col*widthPct}% + 1px);width:calc(${widthPct}% - 2px);background:${m.bg};color:${m.tx};border-color:${m.bd}"><div class="week-event-title">${TYPE_ICON[ev.type] ? TYPE_ICON[ev.type]+' ' : ''}${escapeHtml(ev.title)}</div><div class="week-event-meta">${metaBits}</div></div>`;
+      return `<div class="week-event${typeCls}${statusCls(ev)}" data-iso="${iso}" data-ev-idx="${idx}" style="top:${top}px;height:${height}px;left:calc(${col*widthPct}% + 1px);width:calc(${widthPct}% - 2px);background:${m.bg};color:${m.tx};border-color:${m.bd}"><div class="week-event-title">${typeIconHtml(ev.type)}${escapeHtml(ev.title)}</div><div class="week-event-meta">${metaBits}</div></div>`;
     }).join('');
 
     // "Jetzt"-Linie (Extra, von Anfang an dabei) - wird unten per
@@ -6121,6 +6283,8 @@ function showWeek(monday, {pushHistory=true} = {}){
   if (mIdx !== -1 && mIdx !== currentMonthIdx) { currentMonthIdx = mIdx; renderMonth(mIdx); }
   renderWeek(monday);
   if (pushHistory) history.pushState({weekView: weekKeyFromMonday(monday)}, '', `#${weekKeyFromMonday(monday)}`);
+  updateMobileLayoutState();
+  scrollWeekToFocusDay();
 }
 
 function goToWeek(deltaWeeks){
@@ -6701,6 +6865,296 @@ window.addEventListener('popstate', () => {
   }, {passive:true});
 })();
 
+
+// ─── MOBILE STARTANSICHT (v3.42.0) ──────────────────────────────────────────
+// Handy (<= 700 px): Terminliste mit Wochenstreifen statt Monatsliste.
+// Abgestimmt am 01.12.2026 per klickbarem Mockup (Variante B):
+// - Liste zeigt nur Tage mit Terminen (oder Tagesnotiz), KW-Marken zur
+//   Orientierung, Ferien als eine einzige Zeile, Vergangenes blass.
+// - Wochenstreifen läuft beim Scrollen mit, seitliches Wischen blättert
+//   wochenweise, Ziehen nach unten (oder Tipp auf den Monatsnamen) klappt
+//   den Monat auf, Tipp auf einen Tag springt in der Liste dorthin.
+// - Tagesansicht über Tipp auf eine Tageszeile, Termin-Detail über Tipp auf
+//   den Termin. Das Icon im Kopf wechselt zum 3-Tage-Zeitraster (die
+//   bestehende Wochenansicht mit drei sichtbaren Spalten).
+const MOBILE_MQ = window.matchMedia('(max-width: 700px)');
+const agendaEl = document.getElementById('agenda');
+const agendaTop = document.getElementById('agendaTop');
+const agendaStrip = document.getElementById('agendaStrip');
+const agendaMonthGrid = document.getElementById('agendaMonthGrid');
+const agendaMonthTitle = document.getElementById('agendaMonthTitle');
+const agendaList = document.getElementById('agendaList');
+const mobileMonthBtn = document.getElementById('mobileMonthBtn');
+const mobileMonthLabel = document.getElementById('mobileMonthLabel');
+const mobileViewToggle = document.getElementById('mobileViewToggle');
+let agendaSel = null, agendaWeekMon = null, agendaMonthShown = null, agendaOpen = false, agendaLock = false;
+let weekFocusIso = null;
+const WEEKDAY_NAMES_LONG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+
+function isMobileLayout(){ return MOBILE_MQ.matches; }
+function agendaActive(){ try { return isMobileLayout() && currentView === 'month'; } catch (e) { return false; } }
+const isoAdd = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const isoMonday = iso => { const d = new Date(iso + 'T12:00:00Z'); return isoAdd(iso, -((d.getUTCDay() + 6) % 7)); };
+const isoDateObj = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+function currentSemesterRange(){
+  const sem = SEMESTERS.find(x => x.id === currentSemesterId);
+  return sem ? { start: sem.start, end: sem.end } : { start: '0000', end: '9999' };
+}
+function agendaDots(iso){
+  const mods = [...new Set((byDate[iso] || []).map(ev => ev.modul))].slice(0, 4);
+  return `<span class="agenda-dots">${mods.map(m => `<i style="background:${MODS[m].dot}"></i>`).join('')}</span>`;
+}
+
+// Semesterzeile (Titel, Semesterwahl, Fortschritt, Modulverzeichnis) wandert
+// auf dem Handy ins Verwalten-Menü, damit der Kopf nur eine Zeile braucht.
+function relocateSemesterHeader(){
+  const left = document.querySelector('.header-left');
+  if (!left) return;
+  const slot = document.getElementById('mobileSemesterSlot');
+  const header = document.querySelector('header');
+  if (isMobileLayout()) { if (left.parentElement !== slot) slot.appendChild(left); }
+  else if (left.parentElement !== header) header.insertBefore(left, header.firstChild);
+}
+
+function updateMobileLayoutState(){
+  if (!window.__agendaReady) return;
+  relocateSemesterHeader();
+  document.body.classList.toggle('mobile-agenda', agendaActive());
+  const grid = isMobileLayout() && currentView === 'week';
+  mobileViewToggle.classList.toggle('active', grid);
+  document.body.classList.toggle('mobile-grid', grid);
+  mobileViewToggle.innerHTML = iconSvg(grid ? 'list' : 'layout-columns');
+  mobileViewToggle.setAttribute('aria-label', grid ? 'Liste anzeigen' : 'Zeitraster anzeigen');
+  mobileViewToggle.title = mobileViewToggle.getAttribute('aria-label');
+  if (!agendaActive()) setAgendaOpen(false);
+}
+
+function agendaEventHtml(ev, iso){
+  const m = MODS[ev.modul];
+  const idx = (byDate[iso] || []).indexOf(ev);
+  const now = new Date();
+  const todayI = todayIso();
+  let past = iso < todayI;
+  if (iso === todayI && ev.end) past = (ev.end <= `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`);
+  const typeCls = ev.type ? ` event-type-${ev.type}` : '';
+  const time = ev.start ? `${ev.start}${ev.end ? `<small>${ev.end}</small>` : ''}` : '<small>ganztägig</small>';
+  const modLabel = ev.type === 'eigen' ? 'Privat' : (ev.modul === 'ZA' ? 'Zusatzangebot' : ev.modul);
+  const room = (ev.type === 'abgabe' || ev.type === 'eigen') ? '' : (ev.raum ? shortRoom(ev.raum) : 'Raum offen');
+  const hasNote = !!(localStorage.getItem(noteKeyFor(ev)) || '').trim();
+  const conflicts = findConflicts(ev);
+  const noteIcon = hasNote ? ` <span class="day-event-note-icon" title="Notiz vorhanden">${iconSvg('notes', 'icon-inline')}</span>` : '';
+  const conflictIcon = conflicts.length ? ` <span class="day-event-note-icon conflict-icon" title="Überschneidet sich mit: ${escapeHtml(conflicts.map(c => c.title).join(', '))}">${iconSvg('alert-triangle', 'icon-inline')}</span>` : '';
+  const effortLevel = getEffortLevel(ev);
+  const effortBadge = (effortLevel === '4' || effortLevel === '5') ? `<span class="day-event-effort-badge" title="Aufwand: Stufe ${effortLevel} von 5">${effortLevel}</span>` : '';
+  const stText = statusText(ev);
+  return `<div class="agenda-ev${typeCls}${statusCls(ev)}${past ? ' past' : ''}" data-iso="${iso}" data-idx="${idx}" style="background:${m.bg};color:${m.tx};border-color:${m.bd}">
+    ${effortBadge}<span class="agenda-ev-time">${time}</span>
+    <span class="agenda-ev-main"><span class="agenda-ev-title">${typeIconHtml(ev.type)}${escapeHtml(ev.title)}${noteIcon}${conflictIcon}${statusBadgeHtml(ev)}</span>
+    <span class="agenda-ev-meta">${escapeHtml([modLabel, room].filter(Boolean).join(' · '))}</span>
+    ${stText ? `<span class="agenda-ev-status">${escapeHtml(stText)}</span>` : ''}</span></div>`;
+}
+
+function agendaFerienBlocks(){
+  const days = [...FERIEN].sort();
+  const blocks = [];
+  days.forEach(d => {
+    const last = blocks[blocks.length - 1];
+    if (last && isoAdd(last.end, 1) === d) last.end = d; else blocks.push({ start: d, end: d });
+  });
+  return blocks;
+}
+function agendaLongDate(iso){ const d = isoDateObj(iso); return `${d.getDate()}. ${MONTH_NAMES[d.getMonth()]}`; }
+
+function renderAgenda(){
+  if (!isMobileLayout()) return;
+  // Position merken: agendaSel wird bei jedem Sprung und beim Scrollen
+  // mitgeführt (Messen ist hier unzuverlässig, solange Schriften laden).
+  const keep = agendaList.childElementCount ? agendaSel : null;
+  const { start, end } = currentSemesterRange();
+  const todayI = todayIso();
+  const tomorrowI = isoAdd(todayI, 1);
+  const noteDays = Object.keys(localStorage).filter(k => k.startsWith('dayNote:') && (localStorage.getItem(k) || '').trim()).map(k => k.slice(8));
+  const days = [...new Set([...Object.keys(byDate), ...noteDays])].filter(d => d >= start && d <= end).sort();
+  const ferien = agendaFerienBlocks().filter(b => b.end >= start && b.start <= end);
+  const items = [...days.map(d => ({ kind: 'day', iso: d })), ...ferien.map(b => ({ kind: 'ferien', iso: b.start, block: b }))]
+    .sort((a, b) => a.iso.localeCompare(b.iso) || (a.kind === 'ferien' ? -1 : 1));
+  let html = '', lastKw = null;
+  items.forEach(it => {
+    if (it.kind === 'ferien') {
+      const name = (it.block.start.slice(5) <= '12-24' && it.block.end.slice(5) >= '12-24') || it.block.start.slice(0, 4) !== it.block.end.slice(0, 4) ? 'Weihnachtsferien' : 'Ferien';
+      html += `<div class="agenda-ferien" data-from="${it.block.start}" data-to="${it.block.end}">${name} · ${agendaLongDate(it.block.start)} bis ${agendaLongDate(it.block.end)}</div>`;
+      lastKw = null;
+      return;
+    }
+    const iso = it.iso, dObj = isoDateObj(iso);
+    const kw = getISOWeek(dObj);
+    if (kw !== lastKw) { html += `<div class="agenda-kw">KW ${kw}</div>`; lastKw = kw; }
+    const evs = (byDate[iso] || []).slice().sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+    const rel = iso === todayI ? 'Heute' : iso === tomorrowI ? 'Morgen' : WEEKDAY_NAMES_LONG[dObj.getDay()];
+    const dayNote = (localStorage.getItem(`dayNote:${iso}`) || '').trim();
+    const count = evs.length ? `${evs.length} ${evs.length === 1 ? 'Termin' : 'Termine'}` : '';
+    html += `<section class="agenda-day${iso === todayI ? ' is-today' : ''}" data-iso="${iso}">
+      <button type="button" class="agenda-day-head" data-iso="${iso}"><span>${rel}, ${agendaLongDate(iso)}</span><span class="agenda-day-meta">${dayNote ? iconSvg('notes', 'icon-sm') : ''}${count}</span></button>
+      ${evs.map(ev => agendaEventHtml(ev, iso)).join('')}
+      ${dayNote ? `<div class="agenda-daynote" data-iso="${iso}">${iconSvg('notes', 'icon-sm')}<span>${escapeHtml(dayNote)}</span></div>` : ''}
+    </section>`;
+  });
+  agendaList.innerHTML = html || '<div class="agenda-empty">Keine Termine in diesem Semester.</div>';
+  const target = keep || (todayI < start ? start : todayI > end ? end : todayI);
+  agendaJump(target, { smooth: false });
+}
+
+function agendaCurrentIso(){
+  const secs = agendaList.querySelectorAll('.agenda-day, .agenda-ferien');
+  let cur = null;
+  for (const s of secs) { if (s.offsetTop <= agendaList.scrollTop + 16) cur = s; else break; }
+  if (!cur) cur = secs[0];
+  if (!cur) return agendaSel || todayIso();
+  return cur.dataset.iso || cur.dataset.from;
+}
+
+function agendaJump(iso, { smooth = true, flashEv = null } = {}){
+  if (!isMobileLayout()) return;
+  // Liste noch nicht ausgelegt (z. B. gerade erst eingeblendet): nachholen
+  if (!agendaList.clientHeight) { agendaSel = iso; requestAnimationFrame(() => { if (agendaList.clientHeight) agendaJump(iso, { smooth: false, flashEv }); }); return; }
+  const secs = [...agendaList.querySelectorAll('.agenda-day, .agenda-ferien')];
+  let target = secs.find(s => s.classList.contains('agenda-ferien') ? (iso >= s.dataset.from && iso <= s.dataset.to) : s.dataset.iso >= iso);
+  if (!target) target = secs[secs.length - 1];
+  agendaSel = iso;
+  agendaWeekMon = isoMonday(iso);
+  renderAgendaStrip();
+  mobileMonthLabel.textContent = MONTH_NAMES[isoDateObj(iso).getMonth()];
+  if (target) {
+    agendaLock = true;
+    agendaList.scrollTo({ top: Math.max(0, target.offsetTop - (target.classList.contains('agenda-ferien') ? 12 : 0)), behavior: smooth ? 'smooth' : 'auto' });
+    setTimeout(() => { agendaLock = false; }, smooth ? 700 : 150);
+  }
+  if (flashEv) {
+    const idx = (byDate[flashEv.date] || []).indexOf(flashEv);
+    const el = agendaList.querySelector(`.agenda-ev[data-iso="${flashEv.date}"][data-idx="${idx}"]`);
+    if (el) setTimeout(() => { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); }, smooth ? 400 : 0);
+  }
+}
+
+function renderAgendaStrip(){
+  if (!agendaWeekMon) return;
+  const todayI = todayIso();
+  let h = '';
+  for (let i = 0; i < 7; i++) {
+    const iso = isoAdd(agendaWeekMon, i), d = isoDateObj(iso);
+    const cls = `${iso === todayI ? ' today' : ''}${iso === agendaSel ? ' sel' : ''}${FERIEN.has(iso) ? ' ferien' : ''}`;
+    h += `<button type="button" class="agenda-day-btn${cls}" data-iso="${iso}" aria-label="${WEEKDAY_NAMES_LONG[d.getDay()]}, ${agendaLongDate(iso)}">${WEEKDAY_ABBR[d.getDay()]}<span class="n">${d.getDate()}</span>${agendaDots(iso)}</button>`;
+  }
+  agendaStrip.innerHTML = h;
+}
+
+function renderAgendaMonth(){
+  const [y, m] = agendaMonthShown.split('-').map(Number);
+  agendaMonthTitle.textContent = `${MONTH_NAMES[m - 1]} ${y}`;
+  const first = `${agendaMonthShown}-01`;
+  const startIso = isoMonday(first);
+  const todayI = todayIso();
+  let h = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(w => `<div class="wd">${w}</div>`).join('');
+  for (let i = 0; i < 42; i++) {
+    const iso = isoAdd(startIso, i), d = isoDateObj(iso);
+    if (i === 35 && d.getMonth() !== m - 1) break;
+    const cls = `${d.getMonth() !== m - 1 ? ' out' : ''}${iso === todayI ? ' today' : ''}${iso === agendaSel ? ' sel' : ''}${FERIEN.has(iso) ? ' ferien' : ''}`;
+    h += `<button type="button" class="agenda-mday${cls}" data-iso="${iso}"><span class="n">${d.getDate()}</span>${agendaDots(iso)}</button>`;
+  }
+  agendaMonthGrid.innerHTML = h;
+}
+
+function setAgendaOpen(open){
+  agendaOpen = !!open;
+  agendaEl.classList.toggle('month-open', agendaOpen);
+  mobileMonthBtn.setAttribute('aria-expanded', agendaOpen ? 'true' : 'false');
+  if (agendaOpen) { agendaMonthShown = (agendaSel || todayIso()).slice(0, 7); renderAgendaMonth(); }
+}
+function shiftAgendaMonth(delta){
+  const [y, m] = agendaMonthShown.split('-').map(Number);
+  const d = new Date(Date.UTC(y, m - 1 + delta, 1));
+  agendaMonthShown = d.toISOString().slice(0, 7);
+  renderAgendaMonth();
+}
+
+// Liste scrollen -> Streifen und Monatsname mitführen
+let agendaScrollRaf = null;
+agendaList.addEventListener('scroll', () => {
+  if (agendaLock || agendaScrollRaf) return;
+  agendaScrollRaf = requestAnimationFrame(() => {
+    agendaScrollRaf = null;
+    const iso = agendaCurrentIso();
+    mobileMonthLabel.textContent = MONTH_NAMES[isoDateObj(iso).getMonth()];
+    if (isoMonday(iso) !== agendaWeekMon || agendaSel !== iso) { agendaSel = iso; agendaWeekMon = isoMonday(iso); renderAgendaStrip(); }
+  });
+}, { passive: true });
+
+agendaList.addEventListener('click', e => {
+  const evEl = e.target.closest('.agenda-ev');
+  if (evEl) { const ev = (byDate[evEl.dataset.iso] || [])[Number(evEl.dataset.idx)]; if (ev) openModal(ev); return; }
+  const dayEl = e.target.closest('.agenda-day-head, .agenda-daynote');
+  if (dayEl) openDayView(dayEl.dataset.iso);
+});
+agendaStrip.addEventListener('click', e => { const b = e.target.closest('.agenda-day-btn'); if (b) agendaJump(b.dataset.iso); });
+agendaMonthGrid.addEventListener('click', e => { const b = e.target.closest('.agenda-mday'); if (b) { setAgendaOpen(false); agendaJump(b.dataset.iso); } });
+document.getElementById('agendaMonthPrev').onclick = () => shiftAgendaMonth(-1);
+document.getElementById('agendaMonthNext').onclick = () => shiftAgendaMonth(1);
+mobileMonthBtn.onclick = () => { if (currentView !== 'month') showMonth(); setAgendaOpen(!agendaOpen); };
+
+// Gesten am Streifen: senkrecht ziehen = Monat auf/zu, seitlich wischen = Woche
+let gStartX = null, gStartY = null, gDone = false;
+agendaTop.addEventListener('pointerdown', e => { gStartX = e.clientX; gStartY = e.clientY; gDone = false; });
+agendaTop.addEventListener('pointermove', e => {
+  if (gStartX === null || gDone) return;
+  const dx = e.clientX - gStartX, dy = e.clientY - gStartY;
+  if (Math.abs(dy) > 28 && Math.abs(dy) > Math.abs(dx)) { gDone = true; setAgendaOpen(dy > 0); }
+  else if (!agendaOpen && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    gDone = true;
+    const mon = isoAdd(agendaWeekMon, dx < 0 ? 7 : -7);
+    const days = [...agendaList.querySelectorAll('.agenda-day, .agenda-ferien')];
+    const hit = days.find(s => (s.dataset.iso || s.dataset.from) >= mon);
+    const hitIso = hit ? (hit.dataset.iso || hit.dataset.from) : mon;
+    agendaJump(hitIso < isoAdd(mon, 7) ? hitIso : mon);
+    agendaWeekMon = mon; renderAgendaStrip();
+  }
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => agendaTop.addEventListener(t, () => { gStartX = null; }));
+// Klick nach einer Geste nicht zusätzlich als Tipp werten
+agendaTop.addEventListener('click', e => { if (gDone) { e.stopPropagation(); e.preventDefault(); gDone = false; } }, true);
+document.getElementById('agendaGrab').onclick = () => setAgendaOpen(!agendaOpen);
+
+// Kopf-Buttons
+document.getElementById('mobileSearchBtn').onclick = () => {
+  const open = !document.body.classList.contains('search-open');
+  document.body.classList.toggle('search-open', open);
+  document.getElementById('mobileSearchBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) document.getElementById('searchInput').focus();
+};
+mobileViewToggle.onclick = () => {
+  if (currentView === 'week') { showMonth(); renderAgenda(); if (weekFocusIso) agendaJump(weekFocusIso, { smooth: false }); }
+  else { weekFocusIso = agendaSel || todayIso(); showWeek(mondayOf(isoDateObj(weekFocusIso))); }
+};
+
+// 3-Tage-Zeitraster: gewählten Tag (oder heute) an den linken Rand scrollen
+function scrollWeekToFocusDay(){
+  if (!window.__agendaReady || !isMobileLayout()) return;
+  const scroller = document.querySelector('.week-grid-scroll');
+  const iso = weekFocusIso && weekGridInner.querySelector(`.week-day-header[data-iso="${weekFocusIso}"]`) ? weekFocusIso : todayIso();
+  const head = weekGridInner.querySelector(`.week-day-header[data-iso="${iso}"]`) || weekGridInner.querySelector('.week-day-header');
+  if (scroller && head) requestAnimationFrame(() => { scroller.scrollLeft = head.offsetLeft - 40; });
+}
+
+MOBILE_MQ.addEventListener('change', () => { updateMobileLayoutState(); if (isMobileLayout()) renderAgenda(); });
+// Webfonts verändern nach dem ersten Rendern die Zeilenhöhen. Solange noch
+// nicht von Hand gescrollt wurde, den Startpunkt danach erneut setzen.
+let agendaUserScrolled = false;
+['touchstart', 'wheel', 'keydown'].forEach(t => agendaList.addEventListener(t, () => { agendaUserScrolled = true; }, { passive: true }));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!agendaUserScrolled && agendaSel) agendaJump(agendaSel, { smooth: false }); });
+
+window.__agendaReady = true;
+updateMobileLayoutState();
+renderAgenda();
+
 // ─── NÄCHSTE VERANSTALTUNG ──────────────────────────────────────────────────
 // Sucht die nächste Prüfung/Abgabe – bewusst NICHT mit der ev.start-Filterung
 // von oben, weil Abgaben meist ganztägig sind (kein start). Ganztägige
@@ -6765,8 +7219,8 @@ function renderNextUp(){
     typeRowHtml = `
       <div class="next-up-row next-up-type-row">
         <span class="next-up-dot" style="background:${tm.dot}"></span>
-        <span class="next-up-label">${typeIconHtml(nextTypeEv.type)}${typeLabel}</span>
-        <span class="next-up-when">${tWhen}</span>
+        <span class="next-up-label">${typeIconHtml(nextTypeEv.type)}<span class="nu-long">${typeLabel}</span><span class="nu-short">${nextTypeEv.type === 'pruefung' ? 'Prüfung' : 'Abgabe'}</span></span>
+        <span class="next-up-when"><span class="nu-long">${tWhen}</span><span class="nu-short">${tIsToday ? 'heute' : `${WEEKDAY_ABBR[tDObj.getUTCDay()]} ${tDObj.getUTCDate()}.${tDObj.getUTCMonth()+1}.`}</span></span>
         <span class="next-up-sep">·</span>
         <span class="next-up-title">${escapeHtml(nextTypeEv.title)}</span>
       </div>`;
@@ -6775,15 +7229,18 @@ function renderNextUp(){
   el.innerHTML = `
     <div class="next-up-row">
       <span class="next-up-dot" style="background:${m.dot}"></span>
-      <span class="next-up-label">Nächste Veranstaltung</span>
-      <span class="next-up-when">${whenLabel}</span>
+      <span class="next-up-label"><span class="nu-long">Nächste Veranstaltung</span><span class="nu-short">Als Nächstes</span></span>
+      <span class="next-up-when"><span class="nu-long">${whenLabel}</span><span class="nu-short">${isToday ? 'heute' : WEEKDAY_ABBR[dObj.getUTCDay()]} ${ev.start}</span></span>
       <span class="next-up-sep">·</span>
       <span class="next-up-title">${escapeHtml(ev.title)}</span>
     </div>
     ${typeRowHtml}
   `;
-  el.querySelector('.next-up-row').onclick = () => openModal(ev);
-  if (showTypeRow) el.querySelector('.next-up-type-row').onclick = () => openModal(nextTypeEv);
+  // Handy (Terminliste aktiv): zum Termin in der Liste springen und ihn kurz
+  // hervorheben, statt sofort das Detail zu öffnen (abgestimmt im Mockup).
+  const nextUpAction = target => () => { if (agendaActive()) agendaJump(target.date, {flashEv: target}); else openModal(target); };
+  el.querySelector('.next-up-row').onclick = nextUpAction(ev);
+  if (showTypeRow) el.querySelector('.next-up-type-row').onclick = nextUpAction(nextTypeEv);
 }
 
 // ─── WAS HAB ICH VERPASST? ──────────────────────────────────────────────────
@@ -6878,6 +7335,7 @@ function jumpToEvent(ev) {
   const [y, m] = ev.date.split('-').map(Number);
   const idx = MONTHS.findIndex(mo => mo.year === y && mo.month === (m - 1));
   if (idx !== -1) goTo(idx);
+  if (agendaActive()) agendaJump(ev.date, {smooth:false});
   openModal(ev);
 }
 
@@ -6938,6 +7396,7 @@ function jumpToDay(iso){
   const [y, m] = iso.split('-').map(Number);
   const idx = MONTHS.findIndex(mo => mo.year === y && mo.month === (m - 1));
   if (idx !== -1) goTo(idx);
+  if (agendaActive()) agendaJump(iso, {smooth:false});
   openDayView(iso);
 }
 

@@ -404,8 +404,9 @@ Noch nicht umgesetzte Funktionen, sortiert nach Umsetzbarkeit/Aufwand.
   1. Grundbausteine (Farben, Schrift, Radien, Abstände) **✅ Umgesetzt** (v3.40.0)
   2. Buttons und Icons vereinheitlichen **✅ Umgesetzt** (v3.41.0), offen:
      Emoji im geteilten Wochenbild (Canvas)
-  3. Kopfbereich mit nächstem Termin, Umschalter und Suche (Platzproblem
-     auf dem Handy, Beschriftung „Nächste Veranstaltung“ dort klären)
+  3. Kopfbereich und Startansicht auf dem Handy **✅ Umgesetzt** (v3.42.0):
+     Terminliste mit Wochenstreifen, Monat per Ziehgeste, Icon für
+     3-Tage-Zeitraster, Semester im Verwalten-Menü
   4. Einheitliche Terminkarte für Monat, Woche und Tag
   5. Monatsansicht (leere Tage, Desktop-Raster)
   6. Tagesansicht und Termin-Detail
